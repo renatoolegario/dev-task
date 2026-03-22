@@ -30,59 +30,34 @@ const setupSteps = [
   },
   {
     numero: "02",
-    titulo: "Ajuste as credenciais",
+    titulo: "Configure a DATABASE_URL",
     descricao:
-      "Defina a senha do admin e, se quiser, personalize as credenciais do Postgres local antes de subir o stack.",
+      "Aponte a aplicacao para o banco ja existente do seu ambiente e defina a senha do admin.",
     comando:
-      "PASSWORD_ADMIN=minha_senha_admin\nADMIN_SESSION_SECRET=troque_este_valor",
+      "DATABASE_URL=postgres://USER:PASSWORD@HOST:5432/DATABASE\nPASSWORD_ADMIN=minha_senha_admin",
   },
   {
     numero: "03",
-    titulo: "Suba o servidor",
+    titulo: "Rode as migrations manualmente",
     descricao:
-      "Esse comando sobe app e Postgres em Docker, publica o painel na 12001 e o banco na 12002.",
-    comando: "npm run server:up",
+      "A estrutura das tabelas fica em infra/migrations. Execute o fluxo de migration do seu ambiente antes de subir a aplicacao.",
+    comando: "npm run migration:up",
   },
   {
     numero: "04",
-    titulo: "O boot faz migrate automaticamente",
+    titulo: "Suba a aplicacao",
     descricao:
-      "No up do servidor, o container aguarda o banco responder e executa as migrations antes de iniciar o Next.js.",
-    comando: "npm run server:logs",
-  },
-  {
-    numero: "05",
-    titulo: "Acesse os servicos",
-    descricao:
-      "Com tudo no ar, abra a aplicacao no navegador e conecte no Postgres externo se precisar inspecionar dados.",
-    comando: "App: http://localhost:12001\nPostgres: localhost:12002",
+      "Com o banco pronto e a DATABASE_URL configurada, inicie o projeto e acesse o painel na porta fixa 12001.",
+    comando: "npm run dev",
   },
 ];
 
 const envItems = [
   {
-    nome: "POSTGRES_DB",
-    obrigatorio: false,
-    descricao:
-      "Nome do banco criado pelo container Postgres local. O valor padrao do exemplo e dev_task.",
-  },
-  {
-    nome: "POSTGRES_USER",
-    obrigatorio: false,
-    descricao:
-      "Usuario usado pelo Postgres do Docker Compose. O exemplo padrao usa devtask.",
-  },
-  {
-    nome: "POSTGRES_PASSWORD",
-    obrigatorio: false,
-    descricao:
-      "Senha do Postgres local exposto em localhost:12002 para clientes externos como DBeaver ou psql.",
-  },
-  {
     nome: "DATABASE_URL",
     obrigatorio: true,
     descricao:
-      "Conexao usada pela aplicacao e pelas migrations. No Docker local, ela aponta para postgres:5432 dentro da rede interna.",
+      "Conexao usada pela aplicacao e pelas migrations. Ela deve apontar para o banco ja provisionado no seu ambiente.",
   },
   {
     nome: "PASSWORD_ADMIN",
@@ -203,8 +178,7 @@ export default function HomePage() {
               </Typography>
               <Typography variant="h6" color="text.secondary">
                 Um painel simples para abrir tasks, acompanhar por status,
-                filtrar por origem e operar em modo admin com prompt copiavel,
-                pronto para subir em Docker.
+                filtrar por origem e operar em modo admin com prompt copiavel.
               </Typography>
 
               <Stack direction={{ xs: "column", sm: "row" }} spacing={1.5}>
@@ -235,7 +209,7 @@ export default function HomePage() {
             <Stack spacing={3}>
               <Stack spacing={1}>
                 <Chip
-                  label="Server setup"
+                  label="Setup manual"
                   color="primary"
                   variant="outlined"
                   sx={{ alignSelf: "flex-start" }}
@@ -246,8 +220,8 @@ export default function HomePage() {
                 <Typography variant="body1" color="text.secondary">
                   Este projeto foi pensado para ser entendido rapidamente por
                   quem acabou de clonar o repositorio. O fluxo abaixo cobre o
-                  setup minimo para subir servidor e banco localmente do jeito
-                  recomendado.
+                  setup minimo para ligar a aplicacao usando um banco externo ja
+                  existente.
                 </Typography>
               </Stack>
 
@@ -358,26 +332,26 @@ export default function HomePage() {
                   <Stack direction="row" spacing={1.25} alignItems="flex-start">
                     <ConstructionRoundedIcon color="primary" sx={{ mt: 0.2 }} />
                     <Typography variant="body2" color="text.secondary">
-                      O comando <strong>npm run server:up</strong> sobe o stack
-                      completo com app e Postgres via Docker Compose.
+                      As migrations ficam em <strong>infra/migrations</strong> e
+                      devem ser executadas manualmente com
+                      <strong> npm run migration:up</strong> antes de subir o
+                      servidor.
                     </Typography>
                   </Stack>
 
                   <Stack direction="row" spacing={1.25} alignItems="flex-start">
                     <DashboardRoundedIcon color="primary" sx={{ mt: 0.2 }} />
                     <Typography variant="body2" color="text.secondary">
-                      Durante o boot do app, o container espera o banco e roda
-                      <strong> npm run migration:up</strong> automaticamente
-                      antes de iniciar o Next.js.
+                      A aplicacao usa a <strong>DATABASE_URL</strong> do seu
+                      ambiente e nao cria banco nem sobe infraestrutura local.
                     </Typography>
                   </Stack>
 
                   <Stack direction="row" spacing={1.25} alignItems="flex-start">
                     <LockRoundedIcon color="primary" sx={{ mt: 0.2 }} />
                     <Typography variant="body2" color="text.secondary">
-                      A aplicacao web fica em <strong>localhost:12001</strong> e
-                      o Postgres externo fica em{" "}
-                      <strong>localhost:12002</strong>.
+                      A interface web roda em <strong>localhost:12001</strong>
+                      tanto em `npm run dev` quanto em `npm run start`.
                     </Typography>
                   </Stack>
 

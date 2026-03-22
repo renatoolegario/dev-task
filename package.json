@@ -7,13 +7,7 @@
     "build": "next build",
     "start": "next start -p 12001",
     "lint": "next lint",
-    "migration:up": "node scripts/migrate.mjs",
-    "server:up": "docker-compose up --build",
-    "server:down": "docker-compose down",
-    "server:logs": "docker-compose logs -f app",
-    "docker:up": "npm run server:up",
-    "docker:down": "npm run server:down",
-    "docker:logs": "npm run server:logs"
+    "migration:up": "node scripts/migrate.mjs"
   },
   "dependencies": {
     "@emotion/react": "^11.14.0",
