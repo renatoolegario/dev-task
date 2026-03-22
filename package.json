@@ -1,0 +1,39 @@
+{
+  "name": "dev-task",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev -p 12001",
+    "build": "next build",
+    "start": "next start -p 12001",
+    "lint": "next lint",
+    "migration:up": "node scripts/migrate.mjs",
+    "server:up": "docker-compose up --build",
+    "server:down": "docker-compose down",
+    "server:logs": "docker-compose logs -f app",
+    "docker:up": "npm run server:up",
+    "docker:down": "npm run server:down",
+    "docker:logs": "npm run server:logs"
+  },
+  "dependencies": {
+    "@emotion/react": "^11.14.0",
+    "@emotion/styled": "^11.14.1",
+    "@mui/icons-material": "^6.5.0",
+    "@mui/material": "^6.4.8",
+    "@vercel/blob": "^0.23.4",
+    "cookie": "^1.0.2",
+    "dotenv": "^16.4.7",
+    "formidable": "^3.5.2",
+    "next": "^15.5.7",
+    "pg": "^8.13.3",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.36.0",
+    "@eslint/eslintrc": "^3.3.1",
+    "eslint": "^9.36.0",
+    "eslint-config-next": "^15.5.3",
+    "prettier": "^3.6.2"
+  }
+}

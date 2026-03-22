@@ -1,0 +1,36 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-dev_task}
+      POSTGRES_USER: ${POSTGRES_USER:-devtask}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-devtask}
+    ports:
+      - "12002:5432"
+    volumes:
+      - dev-task-postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    env_file:
+      - ${ENV_FILE:-.env}
+    environment:
+      NODE_ENV: production
+    ports:
+      - "12001:12001"
+    command: ["sh", "./docker/entrypoint.sh"]
+
+volumes:
+  dev-task-postgres:
