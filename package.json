@@ -3,9 +3,9 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "dev": "next dev -p 12001",
+    "dev": "next dev",
     "build": "next build",
-    "start": "next start -p 12001",
+    "start": "next start",
     "lint": "next lint",
     "migration:up": "node scripts/migrate.mjs"
   },
